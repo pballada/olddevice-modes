@@ -20,7 +20,7 @@ Current weather and a five-day forecast for one place, from Open-Meteo.
 
 ### Photos
 
-A photo frame for a shared album on iCloud, Dropbox or Google Drive. Your photos stay where they are.
+A photo frame for a shared iCloud album or a public Google Drive folder. Your photos stay where they are.
 
 ![Photos mode](docs/screenshots/photos.png)
 
