@@ -5,8 +5,14 @@
 .m-photos-fit { background-size: contain; }
 .m-photos-preload { position: absolute; width: 1px; height: 1px; opacity: 0.01; background-size: cover; }
 .m-photos-in { -webkit-animation: m-photos-fade 2s ease-in-out both; animation: m-photos-fade 2s ease-in-out both; }
-@-webkit-keyframes m-photos-fade { from { opacity: 0; } to { opacity: 1; } }
-@keyframes m-photos-fade { from { opacity: 0; } to { opacity: 1; } }
+@-webkit-keyframes m-photos-fade { from { opacity: 0; -webkit-transform: scale(1.04); } to { opacity: 1; -webkit-transform: scale(1); } }
+@keyframes m-photos-fade { from { opacity: 0; transform: scale(1.04); } to { opacity: 1; transform: scale(1); } }
+.m-photos-back { position: absolute; top: -10%; right: -10%; bottom: -10%; left: -10%; background-size: cover; background-position: center; opacity: 0.55;
+  -webkit-filter: blur(40px); filter: blur(40px); }
+/* Darkened edges, like a print in a frame; also keeps the screen's bright corners from glaring at night. */
+.m-photos-vignette { position: absolute; top: 0; right: 0; bottom: 0; left: 0;
+  background-image: -webkit-radial-gradient(center, ellipse cover, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.45) 100%);
+  background-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.45) 100%); }
 
 /* Ken Burns: four slow zoom-and-pan directions, taken in turn. Duration and delay are set per photo. */
 .m-photos-kb0, .m-photos-kb1, .m-photos-kb2, .m-photos-kb3 { -webkit-animation-timing-function: linear; animation-timing-function: linear;

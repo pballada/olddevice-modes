@@ -8,7 +8,9 @@
     var kb = options.motion ? ' m-photos-kb' + (n % 4) : '';
     var anim = options.motion ? '-webkit-animation-duration:' + (options.seconds + FADE) + 's;animation-duration:' + (options.seconds + FADE) + 's;' +
       '-webkit-animation-delay:' + delay + 's;animation-delay:' + delay + 's;' : '';
-    return '<div class="m-photos-layer' + extra + '"><div class="m-photos-img m-photos-' + options.fit + kb + '" style="' + anim +
+    // "Fit" photos sit on a blurred, enlarged copy of themselves instead of black bars.
+    var back = options.fit === 'fit' ? '<div class="m-photos-back" style="background-image:url(' + OD.esc(url) + ')"></div>' : '';
+    return '<div class="m-photos-layer' + extra + '">' + back + '<div class="m-photos-img m-photos-' + options.fit + kb + '" style="' + anim +
       'background-image:url(' + OD.esc(url) + ')"></div></div>';
   }
 
@@ -31,6 +33,7 @@
       root.innerHTML = '<div class="m-photos">' +
         (first || urls.length < 2 ? '' : layer(urls[prev], options, prev, '', -options.seconds)) +
         layer(urls[i], options, i, first ? '' : ' m-photos-in', 0) +
+        '<div class="m-photos-vignette"></div>' +
         (urls.length > 1 ? '<div class="m-photos-preload" style="background-image:url(' + OD.esc(urls[(i + 1) % urls.length]) + ')"></div>' : '') +
         '</div>';
     }
