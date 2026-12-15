@@ -39,3 +39,7 @@ $('mode').addEventListener('change', pick)
 $('options').addEventListener('input', show)
 $('data').addEventListener('input', show)
 pick()
+// &options=<json> and &data=<json> replace the examples, e.g. to see the weather mode in snow.
+if (q.has('options')) $('options').value = q.get('options')
+if (q.has('data')) $('data').value = q.get('data')
+if (q.has('options') || q.has('data')) show()

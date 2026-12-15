@@ -43,3 +43,12 @@ test('stop clears the timer', () => {
   vi.advanceTimersByTime(5000)
   expect(root.innerHTML).toBe('stopped')
 })
+
+test('the sky follows the time of day: dark at midnight, bright at noon, sun by day and moon by night', () => {
+  const m = clock().modes.clock
+  const sum = c => c[0] + c[1] + c[2]
+  expect(sum(m.sky(0).top)).toBeLessThan(sum(m.sky(12).top))
+  expect(m.orb(12)).toMatchObject({ day: true })
+  expect(m.orb(12).y).toBeLessThan(m.orb(7).y) // higher at noon
+  expect(m.orb(23).day).toBe(false)
+})

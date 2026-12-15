@@ -140,3 +140,31 @@ test('social: millions are shortened', () => {
   expect(root.innerHTML).toContain('2.34M')
   h.stop()
 })
+
+test('weather: the sky matches the conditions, without reusing icon class names on the whole screen', () => {
+  const rain = { ...data('weather'), current: { temp: 9, code: 63 } }
+  const html = draw('weather', example('weather'), rain).root.innerHTML
+  expect(html).toContain('m-weather-drop')
+  expect(html).toContain('m-weather-is-rain')
+  expect(html).not.toMatch(/class="m-weather m-weather-rain/)
+  const snow = draw('weather', example('weather'), { ...data('weather'), current: { temp: -2, code: 73 } }).root.innerHTML
+  expect(snow).toContain('m-weather-flake')
+})
+
+test('calendar: says what is on now, or how soon the next event starts', () => {
+  const t = Date.now()
+  const opts = { ics: 'https://x.test/a.ics', days: 1, hour12: false }
+  const now = draw('calendar', opts, { events: [{ title: 'Yoga', start: t - 600000, end: t + 600000 }] }).root.innerHTML
+  expect(now).toContain('>Now<')
+  const soon = draw('calendar', opts, { events: [{ title: 'Call', start: t + 25 * 60000 + 1000, end: t + 3600000 }] }).root.innerHTML
+  expect(soon).toContain('In 25 min')
+})
+
+test('social: digits are drawn as odometer strips, with the number readable as a label', () => {
+  vi.useFakeTimers()
+  const { root, h } = draw('social', example('social'), { counts: [{ network: 'github', name: 'a', count: 42 }] })
+  vi.advanceTimersByTime(5000)
+  expect(root.innerHTML).toContain('aria-label="42"')
+  expect(root.innerHTML.match(/m-social-dg"/g)).toHaveLength(2)
+  h.stop()
+})

@@ -42,7 +42,7 @@ Live follower and subscriber counts for YouTube, Bluesky, Mastodon and GitHub ac
 
 ![Follower counters mode](docs/screenshots/social.png)
 
-Screenshots are taken from the preview at 1280×720: `npm run preview`, then open `http://localhost:5173/tools/preview/?mode=<id>&bare`.
+Screenshots are taken from the preview at 1280×720: `npm run preview`, then open `http://localhost:5173/tools/preview/?mode=<id>&bare`. Add `&data=<json>` or `&options=<json>` to show other data, for example the weather mode in snow.
 
 ## Try it
 
